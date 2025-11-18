@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vocabulary Trainer</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f5f7fa;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    .container {
+      background: white;
+      width: 360px;
+      padding: 20px;
+      border-radius: 15px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      text-align: center;
+    }
+
+    h1 {
+      font-size: 22px;
+      margin-bottom: 15px;
+      color: #333;
+    }
+
+    .word-display {
+      font-size: 28px;
+      font-weight: bold;
+      margin: 15px 0;
+    }
+
+    .meaning {
+      font-size: 18px;
+      margin: 10px 0;
+      color: #555;
+    }
+
+    .img-box {
+      margin: 12px 0;
+    }
+
+    .img-box img {
+      max-width: 100%;
+      border-radius: 10px;
+    }
+
+    button {
+      width: 100%;
+      padding: 12px;
+      border: none;
+      border-radius: 10px;
+      background: #4e73df;
+      color: white;
+      font-size: 16px;
+      cursor: pointer;
+      margin-top: 12px;
+      transition: 0.2s;
+    }
+
+    button:hover {
+      background: #3955b5;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Vocabulary Trainer</h1>
+
+    <div class="word-display" id="word">Loading...</div>
+    <div class="meaning" id="meaning"></div>
+
+    <div class="img-box">
+      <img id="image" src="" alt="Vocabulary Image" />
+    </div>
+
+    <audio id="audio" controls></audio>
+
+    <button onclick="nextWord()">Next Word</button>
+  </div>
+
+  <script>
+    const vocab = [
+      {
+        word: "Apple",
+        meaning: "A round fruit with red or green skin.",
+        image: "https://i.imgur.com/1bX5QH6.jpeg",
+        audio: "https://www.oxfordlearnersdictionaries.com/media/english/us_pron/a/app/apple/apple__us_1.mp3"
+      },
+      {
+        word: "Run",
+        meaning: "To move quickly on foot.",
+        image: "https://i.imgur.com/SfQFniU.jpeg",
+        audio: "https://www.oxfordlearnersdictionaries.com/media/english/us_pron/r/run/run__/run__us_1.mp3"
+      }
+    ];
+
+    let index = 0;
+
+    function loadWord() {
+      const item = vocab[index];
+      document.getElementById('word').textContent = item.word;
+      document.getElementById('meaning').textContent = item.meaning;
+      document.getElementById('image').src = item.image;
+      document.getElementById('audio').src = item.audio;
+    }
+
+    function nextWord() {
+      index = (index + 1) % vocab.length;
+      loadWord();
+    }
+
+    loadWord();
+  </script>
+</body>
+</html>
